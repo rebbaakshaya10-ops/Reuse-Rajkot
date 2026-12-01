@@ -1,0 +1,68 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Item Details - Reuse Rajkot{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="row g-0">
+
+            <div class="col-md-5">
+                {% if item.image %}
+                <img src="{{ url_for('static', filename='uploads/' + item.image) }}"
+                     class="img-fluid rounded-start"
+                     style="width:100%; height:350px; object-fit:cover;"
+                     alt="{{ item.name }}">
+                {% else %}
+                <div class="p-5 text-center">No Image Available</div>
+                {% endif %}
+            </div>
+
+            <div class="col-md-7">
+                <div class="card-body">
+                    <h2>{{ item.name }}</h2>
+                    <p><strong>Category:</strong> {{ item.category }}</p>
+                    <h4 class="text-success">₹{{ item.price }}</h4>
+                    <p><strong>Description:</strong></p>
+                    <p>{{ item.description }}</p>
+
+                    {% if session.get('user_id') %}
+                        {% if item.user_id == session.get('user_id') %}
+                            <a href="{{ url_for('edit', item_id=item.id) }}"
+                               class="btn btn-warning">Edit Item</a>
+
+                            <form method="POST"
+                                  action="{{ url_for('delete', item_id=item.id) }}"
+                                  class="d-inline"
+                                  onsubmit="return confirm('Delete this item?');">
+                                <button type="submit" class="btn btn-danger">
+                                    Delete Item
+                                </button>
+                            </form>
+                        {% else %}
+                            <form method="POST"
+                                  action="{{ url_for('place_order', item_id=item.id) }}">
+                                <button type="submit" class="btn btn-success">
+                                    Order Now
+                                </button>
+                            </form>
+                        {% endif %}
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="btn btn-success">
+                            Login to Order
+                        </a>
+                    {% endif %}
+
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary mt-2">
+                        Back to Home
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+

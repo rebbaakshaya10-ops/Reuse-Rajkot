@@ -1,0 +1,71 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Profile - Reuse Rajkot{% endblock %}
+
+{% block content %}
+
+<div class="container" style="max-width: 700px;">
+
+    <div class="card shadow p-4">
+        <h2 class="text-success text-center mb-4">👤 My Profile</h2>
+
+        <div class="mb-3">
+            <strong>Username:</strong>
+            {{ user.username }}
+        </div>
+
+        <div class="mb-3">
+            <strong>Email:</strong>
+            {{ user.email }}
+        </div>
+
+        <div class="mb-3">
+            <strong>Phone Number:</strong>
+            {{ user.phone_number or 'Not added yet' }}
+        </div>
+
+        <div class="text-center mb-3">
+            <a href="{{ url_for('edit_profile') }}" class="btn btn-success">
+                ✏️ Edit Profile
+            </a>
+        </div>
+
+        <hr>
+
+        <div class="row text-center">
+            <div class="col-4">
+                <h4 class="text-success">{{ items|length }}</h4>
+                <p>My Items</p>
+            </div>
+
+            <div class="col-4">
+                <h4 class="text-success">{{ orders|length }}</h4>
+                <p>My Orders</p>
+            </div>
+
+            <div class="col-4">
+                <h4 class="text-success">{{ wishlist_count }}</h4>
+                <p>Wishlist</p>
+            </div>
+        </div>
+
+        <div class="d-grid gap-2 mt-3">
+            <a href="{{ url_for('my_orders') }}" class="btn btn-outline-success">
+                My Orders
+            </a>
+
+            <a href="{{ url_for('wishlist') }}" class="btn btn-outline-danger">
+                ❤️ My Wishlist
+            </a>
+
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                Back to Home
+            </a>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+

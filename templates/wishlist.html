@@ -1,0 +1,94 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Wishlist - Reuse Rajkot{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="text-danger mb-4">❤️ My Wishlist</h2>
+
+    {% if items %}
+
+    <div class="row">
+
+        {% for item in items %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card h-100 shadow-sm">
+
+                {% if item.image %}
+                <img
+                    src="{{ url_for('static', filename='uploads/' + item.image) }}"
+                    class="card-img-top"
+                    style="height:220px; object-fit:cover;"
+                    alt="{{ item.name }}"
+                >
+                {% else %}
+                <div class="bg-light text-center p-5">
+                    No Image Available
+                </div>
+                {% endif %}
+
+                <div class="card-body">
+
+                    <h5>{{ item.name }}</h5>
+
+                    <p>{{ item.description }}</p>
+
+                    <p class="text-muted">
+                        Category: {{ item.category }}
+                    </p>
+
+                    <h5 class="text-success">
+                        ₹{{ item.price }}
+                    </h5>
+
+                    <a
+                        href="{{ url_for('detail', item_id=item.id) }}"
+                        class="btn btn-success w-100 mb-2"
+                    >
+                        View Details
+                    </a>
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('toggle_wishlist', item_id=item.id) }}"
+                    >
+                        <button type="submit"
+                                class="btn btn-outline-danger w-100">
+                            ❤️ Remove from Wishlist
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="text-center mt-5">
+        <h4>No Wishlist Items Yet!</h4>
+        <p>Add your favourite reusable items by clicking ❤️.</p>
+        <a href="{{ url_for('index') }}" class="btn btn-success">
+            Explore Items
+        </a>
+    </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('index') }}"
+       class="btn btn-secondary mt-3">
+        Back to Home
+    </a>
+
+</div>
+
+{% endblock %}

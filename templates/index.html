@@ -1,0 +1,178 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home - Reuse Rajkot{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="text-center mb-4">
+        <h2 class="text-success">Welcome to Reuse Rajkot</h2>
+        <p>Buy, Sell and Reuse Items Easily!</p>
+    </div>
+
+    <div class="mb-3">
+        <a href="{{ url_for('wishlist') }}" class="btn btn-outline-danger">
+            ❤️ My Wishlist
+        </a>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-5 mb-2">
+            <input type="text" id="searchInput"
+                   class="form-control"
+                   placeholder="Search items..."
+                   onkeyup="filterItems()">
+        </div>
+
+        <div class="col-md-3 mb-2">
+            <select id="categoryFilter" class="form-select"
+                    onchange="filterItems()">
+                <option value="">All Categories</option>
+                <option value="electronics">Electronics</option>
+                <option value="books">Books</option>
+                <option value="furniture">Furniture</option>
+                <option value="clothes">Clothes</option>
+                <option value="vehicles">Vehicles</option>
+                <option value="others">Others</option>
+            </select>
+        </div>
+
+        <div class="col-md-4 mb-2">
+            <select id="sortFilter" class="form-select"
+                    onchange="sortItems()">
+                <option value="newest">Newest First</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4>Available Items</h4>
+        <a href="{{ url_for('add') }}" class="btn btn-success">
+            + Add Item
+        </a>
+    </div>
+
+    <div class="row" id="itemsContainer">
+
+        {% for item in items %}
+
+        <div class="col-md-4 mb-4 item-card"
+             data-price="{{ item.price }}"
+             data-id="{{ item.id }}">
+
+            <div class="card h-100 shadow-sm">
+
+                {% if item.image %}
+                <img src="{{ url_for('static', filename='uploads/' + item.image) }}"
+                     class="card-img-top"
+                     style="height:220px; object-fit:cover;"
+                     alt="{{ item.name }}">
+                {% else %}
+                <div class="bg-light text-center p-5">
+                    No Image Available
+                </div>
+                {% endif %}
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between">
+                        <h5 class="card-title item-name">{{ item.name }}</h5>
+
+                        <form method="POST"
+                              action="{{ url_for('toggle_wishlist', item_id=item.id) }}">
+                            <button type="submit"
+                                    class="btn btn-outline-danger btn-sm"
+                                    title="Add to Wishlist">
+                                ❤️
+                            </button>
+                        </form>
+                    </div>
+
+                    <p class="item-description">
+                        {{ item.description }}
+                    </p>
+
+                    <p class="text-muted item-category">
+                        {{ item.category }}
+                    </p>
+
+                    <h5 class="text-success">₹{{ item.price }}</h5>
+
+                    <a href="{{ url_for('detail', item_id=item.id) }}"
+                       class="btn btn-success w-100">
+                        View Details
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        {% else %}
+        <div class="col-12 text-center">
+            <p>No items available yet.</p>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <div id="noResults" class="text-center text-danger mt-3"
+         style="display:none;">
+        No matching items found!
+    </div>
+
+</div>
+
+<script>
+function filterItems() {
+    let search = document.getElementById("searchInput").value.toLowerCase();
+    let category = document.getElementById("categoryFilter").value.toLowerCase();
+    let cards = document.getElementsByClassName("item-card");
+    let count = 0;
+
+    for (let card of cards) {
+        let name = card.querySelector(".item-name").innerText.toLowerCase();
+        let desc = card.querySelector(".item-description").innerText.toLowerCase();
+        let cat = card.querySelector(".item-category").innerText.toLowerCase();
+
+        let matchSearch = name.includes(search) ||
+                          desc.includes(search) || cat.includes(search);
+        let matchCategory = category === "" || cat.includes(category);
+
+        card.style.display = matchSearch && matchCategory ? "" : "none";
+
+        if (matchSearch && matchCategory) count++;
+    }
+
+    document.getElementById("noResults").style.display =
+        count === 0 && cards.length > 0 ? "block" : "none";
+}
+
+function sortItems() {
+    let container = document.getElementById("itemsContainer");
+    let cards = Array.from(container.getElementsByClassName("item-card"));
+    let value = document.getElementById("sortFilter").value;
+
+    cards.sort((a, b) => {
+        let priceA = parseFloat(a.dataset.price);
+        let priceB = parseFloat(b.dataset.price);
+
+        if (value === "low") return priceA - priceB;
+        if (value === "high") return priceB - priceA;
+
+        return parseInt(b.dataset.id) - parseInt(a.dataset.id);
+    });
+
+    cards.forEach(card => container.appendChild(card));
+}
+</script>
+
+{% endblock %}
+
+
+
+
+

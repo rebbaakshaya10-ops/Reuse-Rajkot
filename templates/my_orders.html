@@ -1,0 +1,70 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Orders - Reuse Rajkot{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-success mb-4">My Orders</h2>
+
+    {% if orders %}
+        {% for order in orders %}
+        <div class="card mb-3 shadow-sm">
+            <div class="card-body">
+                <h5>{{ order.name }}</h5>
+
+                <p><strong>Price:</strong> ₹{{ order.price }}</p>
+                <p><strong>Order Date:</strong> {{ order.date }}</p>
+                <p><strong>Status:</strong> {{ order.status }}</p>
+
+                {% if order.image %}
+                <img src="{{ url_for('static', filename='uploads/' + order.image) }}"
+                     width="150" class="img-fluid rounded mb-3">
+                {% endif %}
+
+                {% if order.status == 'Accepted' %}
+                    <hr>
+                    <h5 class="text-success">Pickup Details</h5>
+                    <p><strong>Pickup Location:</strong> {{ order.pickup_location }}</p>
+
+                    <h5>Contact Seller</h5>
+                    <p><strong>Seller:</strong> {{ order.seller_name }}</p>
+                    <p><strong>Email:</strong> {{ order.seller_email }}</p>
+                    <p><strong>Phone:</strong>
+                        {{ order.seller_phone or 'Not provided' }}
+                    </p>
+
+                    <a href="mailto:{{ order.seller_email }}"
+                       class="btn btn-success mb-2">
+                        <i class="bi bi-envelope"></i> Email Seller
+                    </a>
+
+                    {% if order.seller_phone %}
+                    <a href="tel:{{ order.seller_phone }}"
+                       class="btn btn-primary mb-2">
+                        📞 Call Seller
+                    </a>
+                    {% endif %}
+
+                {% elif order.status == 'Pending' %}
+                    <p class="text-muted">
+                        Pickup location and seller contact will appear after acceptance.
+                    </p>
+                {% else %}
+                    <p class="text-danger">Seller rejected this order.</p>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>You have not placed any orders yet.</p>
+    {% endif %}
+
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">
+        Back to Home
+    </a>
+</div>
+{% endblock %}
+
+
+

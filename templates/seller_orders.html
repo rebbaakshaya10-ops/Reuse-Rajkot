@@ -1,0 +1,41 @@
+
+{% extends 'base.html' %}
+{% block title %}Seller Orders - Reuse Rajkot{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="text-success mb-4">Seller Orders</h2>
+
+    {% if orders %}
+        {% for order in orders %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5>{{ order.name }}</h5>
+                <p><strong>Price:</strong> ₹{{ order.price }}</p>
+                <p><strong>Buyer:</strong> {{ order.buyer_name }}</p>
+                <p><strong>Date:</strong> {{ order.date }}</p>
+                <p><strong>Pickup Location:</strong> {{ order.pickup_location }}</p>
+                <p><strong>Status:</strong> {{ order.status }}</p>
+
+                {% if order.status == 'Pending' %}
+                <form method="POST" action="{{ url_for('update_order_status', order_id=order.id) }}" class="d-inline">
+                    <input type="hidden" name="status" value="Accepted">
+                    <button class="btn btn-success">Accept</button>
+                </form>
+
+                <form method="POST" action="{{ url_for('update_order_status', order_id=order.id) }}" class="d-inline">
+                    <input type="hidden" name="status" value="Rejected">
+                    <button class="btn btn-danger">Reject</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No orders received yet.</p>
+    {% endif %}
+
+    <a href="{{ url_for('index') }}" class="btn btn-primary">Back to Home</a>
+</div>
+{% endblock %}
+

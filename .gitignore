@@ -1,0 +1,6 @@
+reuse_rajkot.db
+__pycache__/
+.venv/
+venv/
+.env
+templates.zip
