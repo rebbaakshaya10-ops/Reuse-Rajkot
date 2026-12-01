@@ -1,0 +1,49 @@
+
+
+{% extends 'base.html' %}
+
+{% block title %}{{ item.name }} - Reuse Rajkot{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <h2 class="text-success mb-4">Item Details</h2>
+
+    <div class="card shadow p-3">
+
+        {% if item.image %}
+        <img src="{{ url_for('static', filename='uploads/' + item.image) }}"
+             class="img-fluid rounded mb-3"
+             style="max-height: 400px; object-fit: contain;"
+             alt="{{ item.name }}">
+        {% else %}
+        <div class="bg-light text-muted text-center p-5 mb-3">
+            No Image Available
+        </div>
+        {% endif %}
+
+        <div class="card-body">
+            <h3 class="text-success">{{ item.name }}</h3>
+            <p><strong>Category:</strong> {{ item.category }}</p>
+            <p><strong>Description:</strong> {{ item.description }}</p>
+            <h4 class="text-success">Price: ₹{{ item.price }}</h4>
+
+            <a href="{{ url_for('edit_item', item_id=item.id) }}"
+               class="btn btn-primary mt-3">Edit Item</a>
+
+            <form method="POST"
+                  action="{{ url_for('delete_item', item_id=item.id) }}"
+                  class="d-inline"
+                  onsubmit="return confirm('Are you sure you want to delete this item?');">
+                <button type="submit" class="btn btn-danger mt-3">
+                    Delete Item
+                </button>
+            </form>
+
+            <a href="{{ url_for('home') }}"
+               class="btn btn-success mt-3">Back to Home</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

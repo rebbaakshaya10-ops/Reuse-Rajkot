@@ -1,0 +1,56 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Edit Item - Reuse Rajkot{% endblock %}
+
+{% block content %}
+
+<div class="container">
+    <h2 class="text-success mb-4">Edit Your Item</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <div class="mb-3">
+            <label class="form-label">Item Name</label>
+            <input type="text" name="name" class="form-control"
+                   value="{{ item.name }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Category</label>
+            <select name="category" class="form-select" required>
+                {% for category in categories %}
+                <option value="{{ category }}"
+                    {% if item.category == category %}selected{% endif %}>
+                    {{ category }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control"
+                      rows="4" required>{{ item.description }}</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Price (₹)</label>
+            <input type="number" name="price" class="form-control"
+                   value="{{ item.price }}" min="0" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Change Image (Optional)</label>
+            <input type="file" name="image" class="form-control"
+                   accept="image/png,image/jpeg,image/gif,image/webp">
+        </div>
+
+        <button type="submit" class="btn btn-success">Update Item</button>
+        <a href="{{ url_for('detail', item_id=item.id) }}"
+           class="btn btn-secondary">Cancel</a>
+
+    </form>
+</div>
+
+{% endblock %}
